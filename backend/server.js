@@ -35,46 +35,89 @@
 
 
 
+// require("dotenv").config();
+// const express = require("express");
+// const mongoose = require("mongoose");
+// const cors = require("cors");
+
+// const authRoutes = require("./routes/auth");
+// const adminRoutes = require("./routes/admin"); // ✅ ONE TIME ONLY
+
+// const app = express();
+
+// // app.use(cors());
+// app.use(express.json());
+
+// // ROUTES
+// app.use("/api/auth", authRoutes);
+// app.use("/api/admin", adminRoutes); // ✅ ONLY THIS
+
+// const PORT = process.env.PORT || 5000;
+// const MONGO_URI =
+//   process.env.MONGO_URI || "mongodb://127.0.0.1:27017/mern_auth";
+// // const MONGO_URI = process.env.MONGO_URI;
+// // const cors = require("cors");
+
+// app.use(
+//   cors({
+//     origin: [
+//       "http://localhost:3000",
+//       "https://dsaki2.vercel.app", 
+//     ],
+//     credentials: true,
+//   })
+// );
+
+// async function start() {
+//   try {
+//     await mongoose.connect(MONGO_URI);
+//     console.log("✅ MongoDB connected");
+//     app.listen(PORT, () => console.log(`🚀 Server running on port ${PORT}`));
+//   } catch (err) {
+//     console.error("MongoDB connection error", err);
+//   }
+// }
+
+// start();
 require("dotenv").config();
 const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");
 
 const authRoutes = require("./routes/auth");
-const adminRoutes = require("./routes/admin"); // ✅ ONE TIME ONLY
+const adminRoutes = require("./routes/admin");
 
 const app = express();
 
-// app.use(cors());
-app.use(express.json());
-
-// ROUTES
-app.use("/api/auth", authRoutes);
-app.use("/api/admin", adminRoutes); // ✅ ONLY THIS
-
-const PORT = process.env.PORT || 5000;
-const MONGO_URI =
-  process.env.MONGO_URI || "mongodb://127.0.0.1:27017/mern_auth";
-// const MONGO_URI = process.env.MONGO_URI;
-// const cors = require("cors");
-
+/* ================= CORS (MUST BE FIRST) ================= */
 app.use(
   cors({
-    origin: [
-      "http://localhost:3000",
-      "https://dsaki2.vercel.app", 
-    ],
+    origin: ["http://localhost:3000", "https://dsaki2.vercel.app"],
     credentials: true,
   })
 );
 
+/* ================= MIDDLEWARE ================= */
+app.use(express.json());
+
+/* ================= ROUTES ================= */
+app.use("/api/auth", authRoutes);
+app.use("/api/admin", adminRoutes);
+
+/* ================= CONFIG ================= */
+const PORT = process.env.PORT || 5000;
+const MONGO_URI =
+  process.env.MONGO_URI || "mongodb://127.0.0.1:27017/mern_auth";
+
+/* ================= START SERVER ================= */
 async function start() {
   try {
     await mongoose.connect(MONGO_URI);
     console.log("✅ MongoDB connected");
+
     app.listen(PORT, () => console.log(`🚀 Server running on port ${PORT}`));
   } catch (err) {
-    console.error("MongoDB connection error", err);
+    console.error("❌ MongoDB connection error", err);
   }
 }
 
