@@ -45,7 +45,7 @@ const adminRoutes = require("./routes/admin"); // ✅ ONE TIME ONLY
 
 const app = express();
 
-app.use(cors());
+// app.use(cors());
 app.use(express.json());
 
 // ROUTES
@@ -56,6 +56,17 @@ const PORT = process.env.PORT || 5000;
 const MONGO_URI =
   process.env.MONGO_URI || "mongodb://127.0.0.1:27017/mern_auth";
 // const MONGO_URI = process.env.MONGO_URI;
+// const cors = require("cors");
+
+app.use(
+  cors({
+    origin: [
+      "http://localhost:3000",
+      "https://dsaki2.vercel.app", 
+    ],
+    credentials: true,
+  })
+);
 
 async function start() {
   try {
